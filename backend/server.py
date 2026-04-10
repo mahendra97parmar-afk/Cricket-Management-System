@@ -430,8 +430,8 @@ async def get_dashboard_stats():
     total_matches = await db.matches.count_documents({})
     live_matches = await db.matches.count_documents({"status": "live"})
     
-    # Get top performers
-    players = await db.players.find({}, {"_id": 0}).to_list(1000)
+    # Get top performers - optimized query with projection
+    players = await db.players.find({}, {"_id": 0, "name": 1, "stats": 1}).to_list(1000)
     top_batsmen = sorted(players, key=lambda x: x.get("stats", {}).get("runs", 0), reverse=True)[:5]
     top_bowlers = sorted(players, key=lambda x: x.get("stats", {}).get("wickets", 0), reverse=True)[:5]
     
