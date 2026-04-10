@@ -1,0 +1,96 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 2: Performance Pro",
+  "emotional_tone": "High energy, precision, command-center focus, elite athleticism.",
+  "colors": {
+    "background": "#0A0A0A",
+    "surface": "#141414",
+    "primary": "#007AFF",
+    "accent_live": "#FF3B30",
+    "accent_success": "#34C759",
+    "text_primary": "#FFFFFF",
+    "text_muted": "#888888",
+    "border": "rgba(255, 255, 255, 0.10)"
+  },
+  "typography": {
+    "heading_font": "Barlow Condensed",
+    "body_font": "Inter",
+    "font_install_instructions": "Add to public/index.html: <link href=\"https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap\" rel=\"stylesheet\">",
+    "sizes": {
+      "h1": "text-4xl sm:text-5xl tracking-tighter uppercase font-black",
+      "h2": "text-2xl sm:text-3xl tracking-tight uppercase font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-bold",
+      "body": "text-sm sm:text-base leading-relaxed tracking-wide",
+      "labels": "text-xs tracking-[0.2em] uppercase font-bold text-muted-foreground"
+    }
+  },
+  "layout_and_spacing": {
+    "grid_strategy": "Control Room Grid",
+    "container_padding": "p-4 sm:p-6 lg:p-8",
+    "gap_strategy": "gap-4 sm:gap-6",
+    "widget_spans": {
+      "summary_metric": "col-span-1",
+      "main_chart_or_table": "col-span-full lg:col-span-2 row-span-2",
+      "live_feed": "col-span-1 row-span-2"
+    },
+    "surface_strategy": "Technical Grid Borders: Use border-collapse style layouts with sharp 1px borders (border-white/10). No soft shadows. Use hard inner highlights or 1px strokes. Go cardless where possible with flat rectangular dense styles.",
+    "alignment": "Strict left-alignment for dense data to ensure scanability. Center align only empty states or prominent CTAs."
+  },
+  "components": {
+    "navigation": "Sticky top bar or fixed left sidebar. Use glassmorphism (bg-black/60 backdrop-blur-xl border-b border-white/10) for top nav. High contrast active states.",
+    "buttons": "Sharp corners (rounded-none or max rounded-sm). Primary buttons: bg-[#007AFF] text-white hover:bg-[#005bb5] focus:ring-2 focus:ring-[#007AFF]/50.",
+    "cards_widgets": "Flat backgrounds (bg-[#141414]), sharp corners (rounded-sm), 1px solid border (border-white/10). No shadows.",
+    "tables": "Dense rows. Hover states MUST have higher contrast (hover:bg-white/5).",
+    "badges": "Live match badge MUST pulse and use Electric Blaze (bg-[#FF3B30]/20 text-[#FF3B30] border border-[#FF3B30]/50)."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Buttons and list items must have distinct hover states with higher contrast (e.g., bg-white/5 to bg-white/10).",
+    "transitions": "Use crisp, fast transitions: transition-all duration-200 ease-out.",
+    "animations": "Subtle pulse animation for 'LIVE' indicators."
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "icon_style": "Use sharp, geometric icons where possible."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://static.prod-images.emergentagent.com/jobs/d3ae4da6-d7f4-4ed6-aa91-d23ff352aa8f/images/b5e69fd10ead519895a0d64197f859abd4a3f934c354ce12cdbd8d34db7fb311.png",
+        "category": "dashboard_background",
+        "description": "Subtle dark tactical grid background for the main dashboard shell or login/auth page."
+      },
+      {
+        "url": "https://images.pexels.com/photos/36230651/pexels-photo-36230651.jpeg",
+        "category": "tournament_banner",
+        "description": "Night stadium crowd view for tournament or match header."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1750716413341-fd5d93296a76?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxjcmlja2V0JTIwc3RhZGl1bSUyMG5pZ2h0JTIwbGlnaHRzfGVufDB8fHx8MTc3NTgxMTg1Nnww&ixlib=rb-4.1.0&q=85",
+        "category": "match_thumbnail",
+        "description": "Stadium wide shot for match cards."
+      },
+      {
+        "url": "https://images.pexels.com/photos/12732254/pexels-photo-12732254.jpeg",
+        "category": "player_avatar_primary",
+        "description": "Focused player for MVP or top performer section."
+      },
+      {
+        "url": "https://images.pexels.com/photos/13067379/pexels-photo-13067379.jpeg",
+        "category": "player_avatar_secondary",
+        "description": "Young cricket player portrait for roster lists."
+      }
+    ]
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure all text meets APCA/WCAG standards against the dark background. DO NOT use #000000, use #0A0A0A.",
+    "testing_attributes": "All interactive elements MUST include data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "Override Tailwind's default sans font with 'Inter' and add 'Barlow Condensed' for headings.",
+    "Update index.css variables for dark theme: --background: 0 0% 4%; --foreground: 0 0% 100%; --card: 0 0% 8%; --card-foreground: 0 0% 100%; --border: 0 0% 13%; --primary: 211 100% 50%; --radius: 0.125rem.",
+    "Use Shadcn components but strip away default border-radius to a minimum (0 or 2px max) and remove any shadows to match the 'Tactical Technical' design.",
+    "Build a 'Control Room' dense grid layout: 3 or 4 columns on large screens. Use 1px borders to separate widgets instead of relying on card background colors.",
+    "Integrate the provided images securely without relying on standard placeholders. For avatars not covered, use text initials.",
+    "Add Recharts or Shadcn Charts for player stats and team analytics."
+  ]
+}
